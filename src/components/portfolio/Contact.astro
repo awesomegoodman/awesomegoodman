@@ -20,45 +20,47 @@ import ButtonLink from './ButtonLink.astro';
     <div class="flex-none w-1/4 px-gutter max-2xs:px-0 max-xl:w-[41.66667%] max-md:w-1/2 max-phone:w-full">
       <SectionTitle as="h3" spacing="tight">
         Reach me at
-        <p class="contact-links text-lead mb-8 font-light leading-10 text-muted">
-          <a
-            href="mailto:goodman.awesome@gmail.com"
-            class="mailtoui text-muted transition-all focus:text-accent hover:text-accent hover:outline-none active:outline-none"
-          >
-            goodman.awesome@gmail.com
-          </a>{' '}
-          <br />
-          <a
-            class="text-muted transition-all focus:text-accent hover:text-accent hover:outline-none active:outline-none"
-            href="tel:+2349132162576"
-          >
-            +234 913 216 2576
-          </a>
-        </p>
       </SectionTitle>
+      <p class="contact-links text-lead mb-8 font-light leading-10 text-muted [overflow-wrap:anywhere]">
+        <a
+          href="mailto:goodman.awesome@gmail.com"
+          class="mailtoui text-muted transition-all focus:text-accent hover:text-accent hover:outline-none active:outline-none"
+        >
+          goodman.awesome
+          <wbr />
+          @gmail.com
+        </a>{' '}
+        <br />
+        <a
+          class="text-muted transition-all focus:text-accent hover:text-accent hover:outline-none active:outline-none"
+          href="tel:+2349132162576"
+        >
+          +234 913 216 2576
+        </a>
+      </p>
     </div>
     <div class="flex-none w-[33.33333%] px-gutter max-2xs:px-0 max-xl:w-[41.66667%] max-md:w-1/2 max-phone:w-full">
       <SectionTitle as="h3" spacing="tight">
         Social
-        <ul class="contact-social mb-8 list-none text-lead font-light leading-10 text-muted">
-          <li class="inline-block after:content-[',__']">
-            <a
-              class="text-muted transition-all focus:text-accent hover:text-accent hover:outline-none active:outline-none"
-              href="https://github.com/awesomegoodman"
-            >
-              Github
-            </a>
-          </li>
-          <li class="inline-block after:content-[',__'] after:hidden">
-            <a
-              class="text-muted transition-all focus:text-accent hover:text-accent hover:outline-none active:outline-none"
-              href="https://api.whatsapp.com/send?phone=2349132162576"
-            >
-              Whatsapp
-            </a>
-          </li>
-        </ul>
       </SectionTitle>
+      <ul class="contact-social mb-8 list-none text-lead font-light leading-10 text-muted">
+        <li class="inline-block after:content-[',']">
+          <a
+            class="text-muted transition-all focus:text-accent hover:text-accent hover:outline-none active:outline-none"
+            href="https://github.com/awesomegoodman"
+          >
+            Github
+          </a>
+        </li>{' '}
+        <li class="inline-block">
+          <a
+            class="text-muted transition-all focus:text-accent hover:text-accent hover:outline-none active:outline-none"
+            href="https://api.whatsapp.com/send?phone=2349132162576"
+          >
+            Whatsapp
+          </a>
+        </li>
+      </ul>
     </div>
     <div class="flex-none w-[33.33333%] px-gutter max-2xs:px-0 max-xl:w-full">
       <ButtonLink

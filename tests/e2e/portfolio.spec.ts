@@ -3,6 +3,42 @@ import AxeBuilder from '@axe-core/playwright';
 
 test.use({ reducedMotion: 'reduce' });
 
+test('contact labels stay separate from readable, contained contact links', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const contact = page.locator('#contact');
+  await expect(
+    contact.getByRole('heading', { name: 'Reach me at', exact: true }),
+  ).toHaveText('Reach me at');
+  await expect(
+    contact.getByRole('heading', { name: 'Social', exact: true }),
+  ).toHaveText('Social');
+  const email = contact.getByRole('link', {
+    name: 'goodman.awesome@gmail.com',
+    exact: true,
+  });
+  for (const width of [320, 390, 600, 820, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(email).toHaveCSS('text-transform', 'none');
+    await expect(email).toHaveCSS('letter-spacing', 'normal');
+    await expect(
+      contact.getByRole('link', { name: 'Github', exact: true }),
+    ).toHaveCSS('text-transform', 'none');
+    expect(
+      await email.evaluate((element) => {
+        const container = element.closest('p')!.getBoundingClientRect();
+        return [...element.getClientRects()].every(
+          (rect) =>
+            rect.left >= container.left - 1 &&
+            rect.right <= container.right + 1,
+        );
+      }),
+      `Email fits its column at ${width}px`,
+    ).toBe(true);
+  }
+});
+
 async function portfolioReady(
   page: import('@playwright/test').Page,
   path = '/',
